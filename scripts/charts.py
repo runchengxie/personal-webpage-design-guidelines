@@ -19,7 +19,7 @@ with ZipFile(dist / "downloads/charts.zip", "w", ZIP_DEFLATED) as archive:
         if base in html or other not in html:
             raise ValueError("offline chart links changed")
         archive.writestr(page, html)
-    for file in ["statistics.ts", "figures.ts", "components/Chart.astro", "pages/[...lang]/charts.astro"]:
+    for file in ["statistics.ts", "figures.ts", "components/Chart.astro", "components/Theme.astro", "pages/[...lang]/charts.astro"]:
         archive.write(root / "src" / file, "src/" + file)
     archive.writestr("README.txt", """Open index.html or zh.html offline. All data are fictional.
 SVG downloads preserve the current theme. To reuse the charts in Astro, see src/.

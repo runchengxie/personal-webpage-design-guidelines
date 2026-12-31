@@ -84,6 +84,7 @@ const readme = repo+'/blob/main/'+t('README.md','README.zh-CN.md')
   </section>
   <section id="elements" class="band">
     <div class="sectionTitle"><h2>{t('Design elements','设计元素')}</h2><a class="textlink" href={base+'templates/editorial.css'} download>{t('Get the stylesheet','下载样式表')} ↓</a></div>
+    <p class="fine" id="theme">{t('Place the theme button beside the language link. It shows the current choice. Cycle through System, Light and Dark. Choose System again to resume automatic changes.', '主题按钮放在语言链接旁，显示当前选择。依次点击可切换跟随系统、浅色和深色。再选跟随系统，就会恢复自动切换。')} <a href={base+'templates/theme.js'} download>{t('Download the theme script','下载主题脚本')} ↓</a></p>
     <div class="palette">{palette.map(([en,cn,light,dark])=><div><div class="swatch" style={'--light:#'+light+';--dark:#'+dark}></div>{t(en,cn)} <code class="light">#{light}</code><code class="dark">#{dark}</code></div>)}</div>
     <div class="types">
       <div><div class="label">{t('Headlines · Serif','标题 · 宋体')}</div><h3>{t('A room after dark','入夜的阅览室')}</h3><p>{t('Georgia for English headlines. Upright Song type for Chinese. Break lines between phrases.','英文用 Georgia，中文用直立宋体。尽量在词组之间换行。')}</p></div>

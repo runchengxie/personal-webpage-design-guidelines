@@ -48,6 +48,14 @@ Use Georgia or a local serif for English headlines and upright Song type for Chi
 
 Use the accent sparingly for a section label, a link or one comparison. Financial gain and loss colours follow the chart’s explicit legend and reader preferences. Keep signs and values visible. Give quantities without a positive or negative meaning a neutral colour.
 
+## Theme button
+
+Place one **System → Light → Dark → System** button beside the language link on every research page. Show the current choice, even when System and Dark look identical. Give the button a visible focus ring and announce its next action. Keep the reader's place and any active filters.
+
+Start in System and follow changes to the device setting. Remember an explicit override across pages and languages. Returning to System removes it. When adopting the [script](example/theme.js) and [stylesheet](example/editorial.css), give each independent project its own storage key. Load the script in the head before first paint. The root `data-theme-mode` records the choice; `data-theme` is the effective light or dark palette for charts and exports.
+
+Try the control with Enter and Space. Change the device theme in all three modes. With storage blocked the button should still work on the current page. Offline file preferences depend on the browser. Without scripts, hide the button and let CSS follow the system.
+
 ## Ink and chart geometry
 
 Use the hatched bars in [Filing Atlas](https://runchengxie.com/quant-alternative-data/) as a reference. Draw bars and columns from zero. Apply .ink-fill inside the measured area and label the value directly. Keep line vertices and scatter markers at their data coordinates. Break lines at missing observations. Distinguish series with dashes or marker shapes. Align decimals in tables and put units in headers.
