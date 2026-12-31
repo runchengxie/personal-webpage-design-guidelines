@@ -48,6 +48,10 @@ Use Georgia or a local serif for English headlines and upright Song type for Chi
 
 Use the accent sparingly for a section label, a link or one comparison. Financial gain and loss colours follow the chart’s explicit legend and reader preferences. Keep signs and values visible. Give quantities without a positive or negative meaning a neutral colour.
 
+## Ink and chart geometry
+
+Use the hatched bars in [Filing Atlas](https://runchengxie.com/quant-alternative-data/) as a reference. Draw bars and columns from zero. Apply .ink-fill inside the measured area and label the value directly. Keep line vertices and scatter markers at their data coordinates. Break lines at missing observations. Distinguish series with dashes or marker shapes. Align decimals in tables and put units in headers.
+
 ## Review before shipping
 
 - At 320px, 390px and a desktop width, check for clipped headings, lost controls and page-level horizontal scrolling. Let a wide table scroll inside its own region.

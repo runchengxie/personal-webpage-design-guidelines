@@ -42,3 +42,18 @@ for (const slug of [...pages,'all']) {
     }
   });
 }
+
+test('the guide and offline charts keep the fictional seat counts on a 40-seat scale', () => {
+  for (const zh of [false,true]) {
+    const guide = readFileSync(zh?'dist/zh/index.html':'dist/index.html','utf8');
+    const example = readFileSync(zh?'dist/templates/front.zh.html':'dist/templates/front.html','utf8');
+    for (const count of [28,34]) {
+      const percent = count / 40 * 100;
+      for (const axis of ['width','height']) {
+        assert.ok(guide.includes(axis+':'+percent+'%'));
+      }
+      assert.ok(example.includes('width:'+percent+'%'));
+      assert.ok(example.includes(count+' / 40 · '+percent+'%'));
+    }
+  }
+});
