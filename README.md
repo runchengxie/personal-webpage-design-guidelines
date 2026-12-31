@@ -1,2 +1,54 @@
-# personal-webpage-design-guidelines
-Editorial design guidelines for bilingual personal websites, research features and data stories.
+# Personal Webpage Design Guidelines
+
+[简体中文](README.zh-CN.md) · [English example](example/index.html) · [中文示例](example/zh-CN.html) · [Stylesheet](example/editorial.css)
+
+Give one finding the front page. Help readers see what was measured, how much evidence supports the finding and where the claim stops. This guide describes a house style for bilingual research and personal sites. Adoption is optional.
+
+![An example front page using fictional library counts](example/front-page.png)
+
+Download this repository and open `example/index.html` or `example/zh-CN.html` in a browser. Both pages work offline without a build step or JavaScript. The library counts are invented for the layout demonstration.
+
+## Edit the page before styling it
+
+1. **Choose a lead.** Write the question in the reader’s words. Answer it in the next sentence. If the evidence is inconclusive, say what the observations do establish.
+2. **Show the comparison.** Put the most informative figure under the lead. Include units, dates, sample size and the comparison group. Keep the most important limitation visible even when details are closed.
+3. **Give the side column a job.** Use it for related reporting, a chronology or a short index. Remove it if it repeats the lead. On a phone, keep the question, answer and evidence together before the column.
+4. **Offer a way to check.** Link to the exact record, table or version behind the claim. Separate an observation date from a review date. Label simulations and examples at the point of use.
+
+For example, “Thursday was busier” leaves readers guessing. “At 8 pm, 34 of 40 seats were occupied on Thursday and 28 on Tuesday” gives them the comparison. Two counts cannot establish a weekly pattern.
+
+## Match the layout to the task
+
+| Page | Opening | Next step |
+| --- | --- | --- |
+| Research front page | One lead and its figure, with a roughly 2:1 split when there is room | A ruled index points to the other studies |
+| Long read | A question, a short answer and a readable text column up to 45rem | Let figures use extra width and keep notes beside the relevant claim |
+| Personal homepage | Name, field of work and a few selected pieces | Make the profile, writing and contact routes easy to find |
+| Interactive tool | Put the current state and main action together | Keep controls close to their results, even if this requires a denser layout |
+
+Use a strong rule at a change of section and a quiet one between related items. Reserve boxes for groups that people act on as a unit. If every story has the same visual weight, choose which one to lead with before adding decoration.
+
+## Type and colour
+
+| Role | Light | Dark |
+| --- | --- | --- |
+| Paper | `#faf9f5` | `#1c1c1a` |
+| Ink | `#201f1c` | `#f2efe7` |
+| Secondary text | `#5c5a54` | `#bdbab2` |
+| Accent | `#992f1d` | `#ff9a7f` |
+| Divider | `#ccc9bf` | `#4a4a43` |
+
+Use Georgia or a local serif for English headlines and upright Song type for Chinese. Set navigation and data labels in a sans serif. Start around 17px for reading text and tune line height separately for each language. Check actual line breaks with local fallback fonts.
+
+Use the accent sparingly for a section label, a link or one comparison. Financial gain and loss colours follow the chart’s explicit legend and reader preferences. Keep signs and values visible. Give quantities without a positive or negative meaning a neutral colour.
+
+## Review before shipping
+
+- At 320px, 390px and a desktop width, check for clipped headings, lost controls and page-level horizontal scrolling. Let a wide table scroll inside its own region.
+- Read both languages with light and dark backgrounds. Aim for at least 4.5:1 contrast for normal text. Test keyboard focus, zoom and reduced motion where applicable.
+- Check the main claim with scripts disabled. For interactive figures, provide a labelled value or table and a keyboard path to the same information.
+- Follow the source links. Reconcile the headline, chart, units and denominator with the same source. Switch languages and confirm that the reader stays with the same story.
+
+## Reference pages
+
+[Filing Atlas](https://runchengxie.com/quant-alternative-data/) is the primary reference for story hierarchy and the lead figure. [A Study in Small Caps](https://runchengxie.com/a-study-in-small-caps/) and its [visual notes](https://github.com/runchengxie/a-study-in-small-caps/blob/main/docs/visual-design.md) inform long reads and chart controls. [The personal homepage](https://runchengxie.com/en/) informs identity and navigation. For further reading see [USWDS typography](https://designsystem.digital.gov/components/typography/) and [WCAG contrast guidance](https://www.w3.org/WAI/WCAG22/Understanding/contrast-minimum.html).
