@@ -30,6 +30,10 @@ For example, “Thursday was busier” leaves readers guessing. “At 8 pm, 34 o
 
 Use a strong rule at a change of section and a quiet one between related items. Reserve boxes for groups that people act on as a unit. If every story has the same visual weight, choose which one to lead with before adding decoration.
 
+## Whitespace and rhythm
+
+Keep a caption close to its figure. Leave more room between columns and the most space between sections. On a wide screen, start with 7.5% side margins and a 4% column gap. On a phone, stack columns and reduce the margins before shrinking the type.
+
 ## Type and colour
 
 | Role | Light | Dark |
