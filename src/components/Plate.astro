@@ -1,0 +1,43 @@
+---
+// A woodcut landscape. The contours follow the curves of the two open leaves.
+const lines = (n: number) => Array.from({length:n}, (_,i)=>i)
+const hills = lines(5).map(layer => {
+  const y = 116 + layer*21
+  return lines(101).map(i=>{
+    const x=i*4
+    const h= Math.sin(i*.105+layer*1.75)*22 + Math.cos(i*.28+layer)*6 + Math.sin(i*1.03)*1.4
+    return [x, Math.round(y+h+Math.abs(i-50)*.56)]
+  })
+})
+---
+<svg class="engraving" viewBox="0 0 400 314" fill="none" aria-hidden="true">
+  <defs>
+    <clipPath id="sky"><path d="M54 227V157a146 146 0 0 1 292 0v70Z"/></clipPath>
+    <pattern id="hatch" width="3.2" height="5" patternUnits="userSpaceOnUse" patternTransform="rotate(32)">
+      <path d="M0 0V5" stroke="currentColor" stroke-width="1.4"/>
+    </pattern>
+    <g id="leaf" stroke="currentColor" stroke-linejoin="round">
+      <path d="M200 236Q135 196 35 199L5 271Q97 268 200 296Z" fill="currentColor"/>
+      {lines(10).map(i=><path d={`M200 ${290-i*2.4} Q126 ${258-i*3} ${14+i*1.6} ${267-i*3} L${42+i*1.5} 186 Q132 180 200 226Z`} fill="var(--paper)" stroke-width="1.15"/>)}
+      <path d="M200 267 Q117 216 28 237 L60 177 Q137 164 200 214Z" fill="var(--paper)" stroke-width="2"/>
+      {lines(13).map(i=><path d={`M${66-i*2} ${184+i*3.6} Q131 ${174+i*3.5} 192 ${214+i*3.65}`} stroke-width={i%5===0?1.5:.65}/>)}
+    </g>
+  </defs>
+  <g clip-path="url(#sky)">
+    <circle cx="200" cy="157" r="145" stroke="currentColor" stroke-width=".8"/>
+    {lines(28).map(i=><path d={`M30 ${34+i*5}H370`} stroke="currentColor" opacity=".4" stroke-width=".55"/>)}
+    <circle cx="226" cy="93" r="47" fill="var(--accent)"/>
+    {hills.map((h,l)=><g>
+      <path d={'M'+h.join(' ')+'V270H0Z'} fill="var(--paper)" stroke="currentColor"/>
+      {lines(12).map(i=><polyline points={h.map(([x,y])=>[x,y+1+i*(1.5+l*.12)]).join(' ')} stroke="currentColor" stroke-width={.38+l*.19}/>)}
+      {l%2===1 && <path d={'M'+h.join(' ')+'V270H0Z'} fill="url(#hatch)"/>}
+    </g>)}
+    {lines(35).map(i=>{
+      const x=52+i*9
+      const y=185-Math.round(17*Math.cos(i*.42)+12*Math.sin(i*3.6)+Math.abs(i-17)*2)
+      return <path d={`M${x} ${y}l-5 22h2l-6 19h4l-8 22h10v34h6v-34h10l-8-22h4l-6-19h2Z`} fill="currentColor"/>
+    })}
+  </g>
+  <use href="#leaf"/><use href="#leaf" transform="translate(400 0) scale(-1 1)"/>
+  <path d="M263 245L316 292 317 277 334 278 281 240Z" fill="var(--accent)" />
+</svg>

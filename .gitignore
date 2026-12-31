@@ -1,0 +1,6 @@
+node_modules/
+.astro/
+dist/
+public/downloads/
+public/templates/front*.html
+public/templates/editorial.css

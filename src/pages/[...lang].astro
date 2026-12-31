@@ -1,0 +1,116 @@
+---
+import Theme from '../components/Theme.astro'
+import Plate from '../components/Plate.astro'
+import { editions, palette, repo } from '../content'
+import '../../example/editorial.css'
+import '../styles/guide.css'
+
+export function getStaticPaths() {
+  return [{params:{lang:undefined}}, {params:{lang:'zh'}}]
+}
+const zh = Astro.params.lang === 'zh'
+const t = (en:string, cn:string) => zh ? cn : en
+const base = import.meta.env.BASE_URL.replace(/\/?$/, '/')
+const tpl = (id:string) => base+'templates/'+id+(zh?'.zh':'')+'.html'
+const zip = (id:string) => base+'downloads/'+id+'.zip'
+const title = t('Personal Webpage Design Guidelines','个人网页设计指南')
+const links = [['guide','Principles','设计原则'],['templates','Templates','页面模板'],['elements','Elements','设计元素'],['compare','Before & after','改版对照']]
+const readme = repo+'/blob/main/'+t('README.md','README.zh-CN.md')
+---
+<!doctype html>
+<html lang={t('en','zh-CN')}>
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>{title}</title>
+  <meta name="description" content={t('A bilingual field guide to editorial design with four downloadable static website templates.','一套双语报刊式网页设计指南，附四套可下载的静态网页模板。')} />
+  <link rel="icon" href={base+'mark.svg'} />
+  <script is:inline src={base+'templates/theme.js'}></script>
+</head>
+<body>
+<a class="skip" href="#main">{t('Skip to content','跳到正文')}</a>
+<header class="shell" id="top">
+  <div class="utility">
+    <span><img src={base+'mark.svg'} width="21" height="21" alt=""/> {'Runcheng Xie'} <i>/</i> {t('Design notes','设计笔记')}</span>
+    <div><a id="language" href={base+t('zh/','')} lang={t('zh-CN','en')}>{t('简体中文','English')}</a><Theme zh={zh}/></div>
+  </div>
+  <div class="nameplate">{title}</div>
+  <nav aria-label={t('Sections','栏目')}>
+    {links.map(([id,en,cn])=><a href={'#'+id}>{t(en,cn)}</a>)}
+    <a class="source" href={repo}>GitHub ↗</a>
+  </nav>
+</header>
+<main id="main" class="shell">
+  <section class="opening" id="principles">
+    <div class="story">
+      <div class="label">{t('The editorial principle','编排原则')}</div>
+      <h1>{t('Lead with','让一篇主稿')}<br/><em>{t('a finding.','占据头版。')}</em></h1>
+      <p>{t('Start with the question readers care about. Put the answer and its strongest evidence together. Let the rest of the page show how to check it.','用读者关心的问题开篇。把答案和最有说服力的证据放在一起，让读者顺着页面查到依据。')}</p>
+      <a class="textlink" href="#guide">{t('Read the principles','阅读设计原则')} ↓</a>
+    </div>
+    <figure class="art"><Plate/><figcaption>{t('Fig. 01','图 01')} <i>/</i> {t('The landscape of a page','纸上山川')}</figcaption></figure>
+    <aside class="index">
+      <h2>{t('In this edition','本期目录')}</h2>
+      <ol>{editions.map(([id,en,cn],i)=><li><a href={tpl(id)}><small>0{i+1}</small>{t(en,cn)}<span>↗</span></a></li>)}</ol>
+      <a class="bundle" href={zip('all')} download>{t('Download all templates','下载全部模板')} <span>↓</span></a>
+    </aside>
+  </section>
+  <section class="band" id="templates">
+    <div class="sectionTitle"><h2>{t('Page templates','页面模板')}</h2><span>{t('Four layouts · English & Chinese · Offline ready','四种版式 · 中英文 · 离线可用')}</span></div>
+    <div class="layouts">{editions.map(([id,en,cn,info,desc],i)=>
+      <article>
+        <a href={tpl(id)} class="mini" aria-label={t('Preview ','预览')+t(en,cn)}>
+          <div class={'sheet '+id} aria-hidden="true">
+            <div class="microbrand">{id==='person'?'Lin Tao':'Field Notes'}</div>
+            <div class="microbody"><div><b>{[t('How busy was the library?','图书馆有多忙？'),t('Six more people at 8 p.m.','周四多了六个人'),t('Selected work','精选作品'),t('Evening seat use','晚间座位记录')][i]}</b><u></u><u></u><u></u><u></u></div><div class="bars"></div></div>
+          </div>
+        </a>
+        <div class="label">{t('Template','模板')} 0{i+1}</div>
+        <h3><a href={tpl(id)}>{t(en,cn)}</a></h3><p>{t(info,desc)}</p>
+        <div class="actions"><a href={tpl(id)}>{t('Preview','预览')} ↗</a><a href={zip(id)} download>{t('Download ZIP','下载 ZIP')} ↓</a></div>
+      </article>)}</div>
+    <p class="fine">{t('Each ZIP includes both languages. Unzip and open the HTML file. The people and library counts are fictional.','每个压缩包都包含中英文页面。解压后直接打开 HTML 文件。人物与图书馆数据均为虚构。')}</p>
+  </section>
+  <section class="band" id="guide">
+    <div class="sectionTitle"><h2>{t('Editing the page','从编稿开始')}</h2><a class="textlink" href={readme}>{t('Full guide','完整指南')} ↗</a></div>
+    <div class="types">
+      <div><div class="label">01 / {t('Hierarchy','主次')}</div><h3>{t('Choose a lead','先定头条')}</h3><p>{t('Which question brought the reader here? Answer it in the opening lines. Give the lead twice the space of the index and put it first on a phone.','读者带着什么问题来？开头几句先回答。宽屏上主稿约占目录两倍的宽度，手机上先读主稿。')}</p></div>
+      <div><div class="label">02 / {t('Structure','结构')}</div><h3>{t('Separate with rules','用线条分出层次')}</h3><p>{t('Use a heavy rule at a change of section. Use hairlines between related stories. If the sidebar repeats the headline, drop it.','大栏目之间用粗线，同一栏目里的文章用细线。边栏如果只重复头条，就删掉。')}</p></div>
+      <div><div class="label">03 / {t('Evidence','证据')}</div><h3>{t('Keep limits in view','把局限写在图旁')}</h3><p>{t('Label the unit, period and sample. Keep the main limitation visible when the methods are folded. Link to the exact table behind the finding.','标明单位、时间和样本量。即使方法折叠，读者也能看见主要局限，并能打开对应的原始表格。')}</p></div>
+    </div>
+  </section>
+  <section id="elements" class="band">
+    <div class="sectionTitle"><h2>{t('Design elements','设计元素')}</h2><a class="textlink" href={base+'templates/editorial.css'} download>{t('Get the stylesheet','下载样式表')} ↓</a></div>
+    <div class="palette">{palette.map(([en,cn,light,dark])=><div><div class="swatch" style={'--light:#'+light+';--dark:#'+dark}></div>{t(en,cn)} <code class="light">#{light}</code><code class="dark">#{dark}</code></div>)}</div>
+    <div class="types">
+      <div><div class="label">{t('Headlines · Serif','标题 · 宋体')}</div><h3>{t('A room after dark','入夜的阅览室')}</h3><p>{t('Georgia for English headlines. Upright Song type for Chinese. Break lines between phrases.','英文用 Georgia，中文用直立宋体。尽量在词组之间换行。')}</p></div>
+      <div><div class="label">{t('Reading · 45rem','正文 · 45rem')}</div><p class="prose">{t('The librarian counted empty seats at eight. Twelve were free on Tuesday and six on Thursday.','管理员晚上八点清点空位。周二还剩十二个，周四只剩六个。')}</p><p>{t('Keep long paragraphs narrow. Let a figure take more space when it needs it.','正文收窄，图表按需要放宽。')}</p></div>
+      <div><div class="label">{t('Evidence · 40 seats','图表 · 共 40 席')}</div>
+        {[[t('Tue','周二'),28],[t('Thu','周四'),34]].map(([day,n])=><div class="datum">{day}<span><b style={'width:'+Number(n)*2.5+'%'}></b></span>{n}/40</div>)}
+        <p>{t('Occupied seats at 8 pm. Two fictional counts cannot establish a weekly pattern.','晚八点入座人数。两次虚构记录无法说明每周规律。')}</p>
+      </div>
+    </div>
+  </section>
+  <section class="band" id="compare">
+    <div class="sectionTitle"><h2>{t('Before & after','改版对照')}</h2><span>{t('Same observations, different emphasis','同一组观察，两种编排')}</span></div>
+    <div class="compare">
+      <div><div class="label">{t('Before · Equal weight','改版前 · 信息平铺')}</div>
+        <div class="boxes">{[['28',t('Tuesday','周二')],['34',t('Thursday','周四')],['40',t('Seats','座位')]].map(([n,l])=><div><strong>{n}</strong>{l}</div>)}</div>
+        <p>{t('The reader has to work out what changed and which numbers belong together.','读者需要自己判断哪些数字能比较，差距有多大。')}</p>
+      </div>
+      <div><div class="label">{t('After · A finding first','改版后 · 发现先行')}</div>
+        <h3>{t('Six more seats were occupied on Thursday.','周四比周二多坐了六个人。')}</h3>
+        <p>{t('At 8 pm, 34 of 40 seats were occupied on Thursday and 28 on Tuesday. These two evenings may be unusual.','晚上八点，40 个座位里，周四坐了 34 人，周二坐了 28 人。这两晚未必有代表性。')}</p>
+      </div>
+    </div>
+  </section>
+</main>
+<footer class="shell"><a href={repo}>GitHub ↗</a><a href={readme}>{t('Review checklist','验收清单')} ↗</a><a href="#top">{t('Back to top','回到顶部')} ↑</a></footer>
+<script>
+  const lang = document.querySelector<HTMLAnchorElement>('#language')!
+  const update = () => { lang.hash = location.hash }
+  update()
+  window.addEventListener('hashchange',update)
+</script>
+</body>
+</html>

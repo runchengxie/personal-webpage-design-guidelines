@@ -1,5 +1,7 @@
 # Personal Webpage Design Guidelines
 
+[Browse the guide](https://runchengxie.com/personal-webpage-design-guidelines/) · [Download all four templates](https://runchengxie.com/personal-webpage-design-guidelines/downloads/all.zip)
+
 [简体中文](README.zh-CN.md) · [English example](example/index.html) · [中文示例](example/zh-CN.html) · [Stylesheet](example/editorial.css)
 
 Give one finding the front page. Help readers see what was measured, how much evidence supports the finding and where the claim stops. This guide describes a house style for bilingual research and personal sites. Adoption is optional.
@@ -52,3 +54,11 @@ Use the accent sparingly for a section label, a link or one comparison. Financia
 ## Reference pages
 
 [Filing Atlas](https://runchengxie.com/quant-alternative-data/) is the primary reference for story hierarchy and the lead figure. [A Study in Small Caps](https://runchengxie.com/a-study-in-small-caps/) and its [visual notes](https://github.com/runchengxie/a-study-in-small-caps/blob/main/docs/visual-design.md) inform long reads and chart controls. [The personal homepage](https://runchengxie.com/en/) informs identity and navigation. For further reading see [USWDS typography](https://designsystem.digital.gov/components/typography/) and [WCAG contrast guidance](https://www.w3.org/WAI/WCAG22/Understanding/contrast-minimum.html).
+
+## Build the guide
+
+The guide uses Astro and TypeScript. The downloadable templates work offline after extraction. The personal homepage archive includes its linked feature and note.
+
+Install Node.js 24, Python 3 and unzip. Run `npm ci` and `npm run dev` for a local preview. Restart the development server after editing a template to refresh its ZIP. Run `npm run check`, `npm run build` and `npm test` before submitting. GitHub Actions publishes only dist after a successful build on main.
+
+The css-select and css-what overrides apply only to SVGO. When upstream supports patched versions, remove the overrides and rerun the audit and SVG tests.

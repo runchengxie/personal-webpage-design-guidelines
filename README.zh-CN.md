@@ -1,5 +1,7 @@
 # 个人网页设计指南
 
+[浏览指南](https://runchengxie.com/personal-webpage-design-guidelines/zh/) · [下载四套模板](https://runchengxie.com/personal-webpage-design-guidelines/downloads/all.zip)
+
 [English](README.md) · [中文示例](example/zh-CN.html) · [英文示例](example/index.html) · [样式表](example/editorial.css)
 
 头版先讲一件最值得读的事。读者看完标题和导语，应该知道研究发现了什么，依据有多少，哪些问题还答不了。这套风格供双语研究网站和个人主页按需采用。
@@ -52,3 +54,11 @@
 ## 参考页面
 
 头版主次和配图以 [Filing Atlas](https://runchengxie.com/quant-alternative-data/#zh) 为首要参考。长文阅读和图表操作参考 [A Study in Small Caps](https://runchengxie.com/a-study-in-small-caps/) 及其[视觉设计说明](https://github.com/runchengxie/a-study-in-small-caps/blob/main/docs/visual-design.zh-CN.md)。身份展示与导航参考[个人主页](https://runchengxie.com/zh/)。排版和对比度可查 [USWDS 排版指南](https://designsystem.digital.gov/components/typography/) 和 [WCAG 对比度说明](https://www.w3.org/WAI/WCAG22/Understanding/contrast-minimum.html)。
+
+## 构建指南站
+
+指南站使用 Astro 和 TypeScript。下载包只含静态文件，解压后可以离线打开。个人主页包附带两篇示例文章，确保链接可用。
+
+安装 Node.js 24、Python 3 和 unzip。运行 `npm ci` 和 `npm run dev` 预览。提交前依次运行 `npm run check`、`npm run build` 和 `npm test`。合并到 main 后，GitHub Actions 只发布 dist 目录。修改模板后，重启开发服务器以更新下载包。
+
+目前只在 SVGO 下固定 css-select 和 css-what 版本。上游兼容修复版本后，先移除覆盖，再运行审计和 SVG 测试。
