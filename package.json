@@ -8,7 +8,7 @@
   "scripts": {
     "dev": "python3 scripts/package.py && astro dev",
     "check": "astro check",
-    "build": "python3 scripts/package.py && astro build",
+    "build": "python3 scripts/package.py && astro build && python3 scripts/charts.py",
     "preview": "astro preview",
     "test": "node --test tests/*.mjs"
   },

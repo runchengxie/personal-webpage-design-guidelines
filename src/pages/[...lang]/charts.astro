@@ -1,0 +1,102 @@
+---
+import Chart from '../../components/Chart.astro'
+import { index, path, quarters, total, peers, edges, stats, pct } from '../../figures'
+export function getStaticPaths() {
+  return [{params:{lang:undefined}}, {params:{lang:'zh'}}]
+}
+const zh = Astro.params.lang === 'zh'
+const t = (en:string, cn:string) => zh ? cn : en
+const base = import.meta.env.BASE_URL.replace(/\/?$/, '/')
+const guide = t('Personal Webpage Design Guidelines','个人网页设计指南')
+const name = t('Chart gallery','图表集')
+const quarter = (i:number) => t('Q'+(i+1),'第'+(i+1)+'季')
+const money = t('Revenue (CNY m)','收入（百万元）')
+const margin = t('Operating margin','营业利润率')
+const dates = [t('Month','月份'),t('Index','净值'),t('Return','累计收益率'),t('Drawdown','回撤')]
+const history = path.map((p,i)=>[i? t('M'+i,i+'月'):t('Start','期初'),index[i],pct(p.gain),pct(p.drawdown)])
+const sales = quarters.map((q,i)=>[quarter(i),q.sales])
+const firms = peers.map(p=>[p.id,p.sales,pct(p.margin)])
+const sample = t('Fictional data','虚构数据')
+const plates = [
+  {id:'gain',type:t('Cumulative return','累计收益率'),title:t('Up 15% by year end','年末比期初涨了 15%'),
+    note:t('The index starts at 100, peaks at 120 in May and ends at 115. Each point compares the monthly close with the start.','净值从 100 起步，5 月升到 120，年底收在 115。每个月都和期初的 100 比。'),head:dates,rows:history},
+  {id:'drawdown',type:t('Drawdown','回撤曲线'),title:t('Down 20% from the peak','从高点回落了 20%'),
+    note:t('At 96 in July, the index was 4% below the start and 20% below May’s peak. A new high resets drawdown to zero.','7 月净值跌到 96，比期初低 4%，比 5 月高点低 20%。每次回到前期高点或创新高，回撤就归零。'),head:dates,rows:history},
+  {id:'bars',type:t('Horizontal bars','横向条形图'),title:t('Comparing four quarters','四个季度各卖了多少？'),
+    note:t('The same scale starts at zero for every row. A long category name fits beside the bar without rotating the label.','四条横条从同一个零点起算。分类名称较长时，放在左边也能横着读。'),head:[t('Quarter','季度'),money],rows:sales},
+  {id:'columns',type:t('Columns','纵向柱状图'),title:t('Revenue rose each quarter','收入逐季上升'),
+    note:t('Read the same figures in time order. The final quarter brought in CNY 34 million, CNY 16 million more than the first.','同一组数据按时间从左往右排。第四季收入 3,400 万元，比第一季多 1,600 万元。'),head:[t('Quarter','季度'),money],rows:sales},
+  {id:'scatter',type:t('Scatter plot','散点图'),title:t('Size and operating margin','规模与营业利润率'),
+    note:t('Each point is one company. L has the most revenue, but J has the highest margin. Twelve observations cannot establish a cause.','每个点代表一家公司。L 的收入最高，J 的营业利润率最高。仅凭这 12 个点无法判断因果关系。'),head:[t('Company','公司'),money,margin],rows:firms},
+  {id:'histogram',type:t('Histogram','分布直方图'),title:t('Four firms in the busiest bin','最密集的一组有四家公司'),
+    note:t('Four margins fall between 8% and 12%. Each bin includes its lower edge. Only the final bin includes its upper edge.','有 4 家公司的营业利润率达到 8%，但低于 12%。每组包含下限，只有最后一组包含上限。'),head:[margin,t('Companies','公司数')],rows:stats.counts.map((n,i)=>['['+pct(edges[i])+', '+pct(edges[i+1])+(i===stats.counts.length-1?']':')'),n])},
+  {id:'box',type:t('Box plot','箱线图'),title:t('A median margin of 11%','营业利润率中位数为 11%'),
+    note:t('The box spans the 25th to 75th percentiles, interpolated between adjacent ranks. Whiskers here mark the minimum and maximum.','箱体从第 25 百分位延伸到第 75 百分位，分位数由相邻观测值线性插值得出。这里的两端标出最小值和最大值。'),head:[t('Statistic','统计量'),margin],rows:[t('Minimum','最小值'),'Q1',t('Median','中位数'),'Q3',t('Maximum','最大值')].map((key,i)=>[key,pct([stats.min,stats.q1,stats.median,stats.q3,stats.max][i])])}
+]
+---
+<!doctype html>
+<html lang={t('en','zh-CN')}>
+<head>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <title>{name} · {guide}</title>
+  <link rel="stylesheet" href={base+'templates/editorial.css'}/>
+  <link rel="stylesheet" href={base+'templates/charts.css'}/>
+  <script is:inline src={base+'templates/theme.js'}></script>
+  <script is:inline defer src={base+'templates/charts.js'}></script>
+</head>
+<body>
+<div class="sheet" id="top">
+  <header>
+    <a class="brand" href={base+t('','zh/')}><img src={base+'mark.svg'} alt="" width="24" height="24"/>{guide}</a>
+    <a id="language" href={base+t('zh/charts/','charts/')} lang={t('zh-CN','en')}>{t('简体中文','English')}</a>
+    <button id="theme-toggle" data-to-light={t('Light mode','亮色模式')} data-to-dark={t('Dark mode','暗色模式')} aria-label={t('Switch theme','切换主题')}>◐</button>
+  </header>
+  <div class="intro">
+    <div><div class="rubric">{t('Visual methods','图表方法')} &nbsp; / &nbsp; {sample}</div>
+      <h1>{name}</h1>
+      <p>{t('Seven charts and a financial table. Open the data behind each figure or save the illustration as an SVG.','七张图和一份财务表。每张图都能查看数据，也可以下载 SVG。')}</p>
+    </div>
+    <div class="tools">
+      <a class="download" download href={base+'downloads/charts.zip'}>{t('Download the offline kit','下载离线图表包')} ↓</a>
+      <button hidden id="preview" aria-pressed="false" data-original={t('Actual width','恢复原宽')} data-narrow={t('Preview at 390 px','预览 390 像素手机布局')}>{t('Preview at 390 px','预览 390 像素手机布局')}</button>
+    </div>
+  </div>
+  <nav aria-label={t('Figures','图表目录')}>
+    {plates.map((p,i)=><a href={'#'+p.id}><small>0{i+1}</small> {p.type}</a>)}
+    <a href="#accounts"><small>08</small> {t('Financial table','财务表')}</a>
+  </nav>
+  <main>
+    {plates.map((p,i)=>
+      <figure id={p.id}>
+        <div class="rubric">{t('Fig.','图')} 0{i+1} &nbsp; / &nbsp; {p.type}</div>
+        <h2>{p.title}</h2>
+        <Chart kind={p.id} title={p.type+' · '+p.title} zh={zh}/>
+        <figcaption>{p.note}</figcaption>
+        <div class="actions">
+          <button hidden data-save={p.id} aria-label={p.type+' SVG'}>SVG ↓</button>
+          <details><summary>{t('View data','查看数据')}</summary>
+            <table><caption>{p.type} · {sample}</caption>
+              <thead><tr>{p.head.map(col=><th scope="col">{col}</th>)}</tr></thead>
+              <tbody>{p.rows.map(([first,...rest])=><tr><th scope="row">{first}</th>{rest.map(v=><td>{v}</td>)}</tr>)}</tbody>
+            </table>
+          </details>
+        </div>
+      </figure>
+    )}
+    <section id="accounts">
+      <div class="rubric">{t('Table','表')} 08 &nbsp; / &nbsp; {t('Financial table','财务表')}</div>
+      <h2>{t('Company L earned a 13% margin','L 公司全年营业利润率为 13%')}</h2>
+      <table>
+        <caption>{t('Company L · CNY million','L 公司 · 单位为百万元')}</caption>
+        <thead><tr>{[t('Period','期间'),t('Sales','收入'),t('Operating profit','营业利润'),t('Margin','营业利润率')].map(n=><th scope="col">{n}</th>)}</tr></thead>
+        <tbody>{[...quarters,total].map((q,i)=><tr><th scope="row">{i===4?t('Year','全年'):quarter(i)}</th><td>{q.sales.toFixed(1)}</td><td>{q.profit.toFixed(1)}</td><td>{pct(100*q.profit/q.sales)}</td></tr>)}</tbody>
+      </table>
+      <aside><b>{t('Research note','研究注释')}</b>
+      {t(' Annual operating profit divided by sales gives 13 ÷ 100 = 13%. Averaging the four quarterly margins gives 12.5% because it weights each quarter equally.',' 全年营业利润除以全年收入，得到 13 ÷ 100 = 13%。四季利润率直接平均是 12.5%，这样算每季权重相同，忽略了收入差异。')}</aside>
+    </section>
+  </main>
+  <footer><span>{t('All examples are fictional. The index and company data are independent.','全部数据均为虚构。净值示例与公司财务数据相互独立。')}</span><a href="#top">{t('Back to top','回到顶部')} ↑</a></footer>
+</div>
+</body>
+</html>
