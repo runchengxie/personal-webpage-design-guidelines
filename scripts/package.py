@@ -11,9 +11,9 @@ for src, name in [("index.html","front.html"), ("zh-CN.html","front.zh.html")]:
     html = (ROOT / "example" / src).read_text(encoding="utf-8")
     html = html.replace('href="zh-CN.html"', 'href="front.zh.html"')
     html = html.replace('href="index.html"', 'href="front.html"')
-    html = html.replace("</head>", '<script src="theme.js"></script>\n</head>')
     (PAGES / name).write_text(html, encoding="utf-8")
-copyfile(ROOT / "example/editorial.css", PAGES / "editorial.css")
+for asset in ("editorial.css", "theme.js"):
+    copyfile(ROOT / "example" / asset, PAGES / asset)
 for slug in ["front", "feature", "person", "note", "all"]:
     names = ["front", "feature", "person", "note"] if slug == "all" else [slug]
     if slug == "person":

@@ -4,3 +4,4 @@ dist/
 public/downloads/
 public/templates/front*.html
 public/templates/editorial.css
+public/templates/theme.js

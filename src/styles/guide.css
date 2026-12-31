@@ -14,6 +14,7 @@ a:hover { color:var(--accent); text-decoration:underline; text-underline-offset:
 .utility>* { gap:.9rem }
 .utility i,figcaption i { color:var(--accent) }
 .utility img { margin-right:-.3rem }
+.utility .theme-toggle { padding:.18rem .55rem; font-size:.75rem; line-height:1.25 }
 .nameplate { font-weight:700; text-align:center; font-size:min(4.75vw,4.58rem); letter-spacing:-.055em; padding:.12em 0 .36em }
 .nameplate:lang(zh) { letter-spacing:.08em }
 nav { border-block:1px solid var(--ink); border-top:4px double; justify-content:center; gap:clamp(1rem,4vw,4rem); padding:.8rem 0; font-size:.89rem; font-weight:600 }
@@ -75,6 +76,12 @@ h3 {font-size:clamp(1.45rem,2vw,2rem); margin:.45rem 0 .85rem}
 [data-theme=dark] .swatch {background:var(--dark)}
 .dark,[data-theme=dark] .light {display:none}
 [data-theme=dark] .dark {display:inline}
+@media (prefers-color-scheme: dark) {
+  html:not([data-theme]) body {--wash:#292925}
+  html:not([data-theme]) .swatch {background:var(--dark)}
+  html:not([data-theme]) .light {display:none}
+  html:not([data-theme]) .dark {display:inline}
+}
 code {color:var(--muted)}
 .types {grid-template-columns:repeat(3,1fr)}
 .types>div,.compare>div {border-top:1px solid var(--rule);padding-top:1rem}
@@ -114,6 +121,7 @@ footer a:last-child {margin-left:auto}
   .utility i,.source {display:none}
   .utility>span {font-size:0;gap:0}
   .utility img {width:26px;height:26px}
+  .utility .theme-toggle {padding:.16rem .45rem}
   nav {justify-content:space-between;font-size:clamp(.69rem,3.15vw,.85rem);gap:.25rem}
   .opening,.layouts,.types,.compare,.index ol {grid-template-columns:1fr}
   #guide .types {grid-template-columns:1fr}
