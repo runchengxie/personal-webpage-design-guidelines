@@ -26,7 +26,7 @@ h1:lang(zh) { line-height:1.21; letter-spacing:-.03em }
 em {font-weight:400}
 em:lang(zh){font-style:normal;font-weight:700}
 .story p { font:clamp(1.08rem,1.4vw,1.35rem)/1.52 var(--serif); max-width:35ch; margin-bottom:1.5rem }
-.story p:lang(zh){font-family:var(--sans);line-height:1.85}
+.story p:lang(zh){text-wrap:balance;font-family:var(--sans);line-height:1.85}
 .textlink,.actions a,footer a {font-size:.9rem;color:var(--accent);font-weight:600}
 .textlink {border-bottom:1px solid; padding-bottom:3px}
 .textlink:hover {text-decoration:none;color:var(--ink)}
