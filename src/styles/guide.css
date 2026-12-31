@@ -82,7 +82,12 @@ code {color:var(--muted)}
 .types .prose {font:1.14rem/1.6 var(--serif);color:var(--ink);margin-bottom:1rem}
 .datum {display:grid;grid-template-columns:3em 1fr 4em;align-items:center;font-size:.88rem;margin-bottom:.8rem;gap:.6rem}
 .datum span {background:var(--wash)}
-.datum b {display:block;height:10px;background:var(--ink)}
+.datum b {display:block;height:14px}
+.chart-guide {margin-top:2.5rem}
+.columns {display:flex;gap:2rem;text-align:center;font-size:.88rem;margin-block:1rem;font-variant-numeric:tabular-nums}
+.column {height:5rem;display:flex;align-items:end;border-block-end:1px solid}
+.column b {width:100%}
+.columns>div:last-child b,.datum+.datum b {color:var(--accent)}
 .compare {grid-template-columns:repeat(2,1fr)}
 .boxes {display:flex;gap:.7rem;margin-bottom:1rem}
 .boxes div {background:var(--wash);padding:1rem .25rem;flex:1;text-align:center;font-size:.85rem}

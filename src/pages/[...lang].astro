@@ -87,8 +87,26 @@ const readme = repo+'/blob/main/'+t('README.md','README.zh-CN.md')
       <div><div class="label">{t('Headlines · Serif','标题 · 宋体')}</div><h3>{t('A room after dark','入夜的阅览室')}</h3><p>{t('Georgia for English headlines. Upright Song type for Chinese. Break lines between phrases.','英文用 Georgia，中文用直立宋体。尽量在词组之间换行。')}</p></div>
       <div><div class="label">{t('Reading · 45rem','正文 · 45rem')}</div><p class="prose">{t('The librarian counted empty seats at eight. Twelve were free on Tuesday and six on Thursday.','管理员晚上八点清点空位。周二还剩十二个，周四只剩六个。')}</p><p>{t('Keep long paragraphs narrow. Let a figure take more space when it needs it.','正文收窄，图表按需要放宽。')}</p></div>
       <div><div class="label">{t('Evidence · 40 seats','图表 · 共 40 席')}</div>
-        {[[t('Tue','周二'),28],[t('Thu','周四'),34]].map(([day,n])=><div class="datum">{day}<span><b style={'width:'+Number(n)*2.5+'%'}></b></span>{n}/40</div>)}
+        {[[t('Tue','周二'),28],[t('Thu','周四'),34]].map(([day,n])=><div class="datum">{day}<span><b class="ink-fill" style={'width:'+Number(n)*2.5+'%'}></b></span>{n}/40</div>)}
         <p>{t('Occupied seats at 8 pm. Two fictional counts cannot establish a weekly pattern.','晚八点入座人数。两次虚构记录无法说明每周规律。')}</p>
+      </div>
+    </div>
+    <div class="types chart-guide">
+      <div>
+        <div class="label">{t('Bars & columns','条形图与柱状图')}</div>
+        <div class="columns">
+          {[[t('Tue','周二'),28],[t('Thu','周四'),34]].map(([day,n])=>
+            <div><span>{n}/40</span><div class="column"><b class="ink-fill" style={'height:'+Number(n)*2.5+'%'}></b></div>{day}</div>)}
+        </div>
+        <p>{t('The same two counts, drawn from zero. Keep the ink inside the measured area.','同一组虚构数据，改用从零起算的柱子。排线留在柱内，柱高按数值计算。')}</p>
+      </div>
+      <div><div class="label">{t('Lines & points','折线图与散点图')}</div>
+        <h3>{t('Keep the points in place','保留点的准确位置')}</h3>
+        <p>{t('Use solid and dashed lines to distinguish series. Leave gaps for missing observations. Give each group a distinct marker shape.','用实线和虚线区分不同序列，缺测的地方断开。散点可以用圆形和三角形分组，符号中心对准原始坐标。')}</p>
+      </div>
+      <div><div class="label">{t('Tables','表格')}</div>
+        <h3>{t('Align the numbers','让数字上下对齐')}</h3>
+        <p>{t('Put units in the column heading. Align decimal points and use a fine rule above totals. Keep negative signs visible.','单位写进表头，小数点对齐。合计行上方加一条细线，负数保留负号。')}</p>
       </div>
     </div>
   </section>

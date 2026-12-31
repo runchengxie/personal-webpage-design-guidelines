@@ -59,10 +59,62 @@ a { color: var(--accent); text-underline-offset: .2em; }
 .edition .masthead a { margin-left: .8rem; }
 .edition .plate h2 { margin: 0 0 1rem; color: var(--ink); font-size: 1.35rem; }
 .chart .row { display: grid; grid-template-columns: 5em 1fr 8em; align-items: center; gap: .6rem; margin: .85rem 0; }
-.chart .bar { height: .85rem; background: linear-gradient(to right, var(--ink) var(--value), var(--rule) var(--value)); }
+.chart .bar { height: .85rem; background: color-mix(in srgb, var(--ink) 6%, transparent); }
+.chart .ink-fill { display: block; height: 100%; color: var(--ink); }
+.chart .row:last-child .ink-fill { color: var(--accent); }
 .chart .value { color: var(--ink); font-variant-numeric: tabular-nums; text-align: right; }
 .edition .chapter h2 { max-width: 45rem; margin-inline: auto; }
 @media (max-width: 420px) {
   .chart .row { grid-template-columns: 1fr auto; gap: .1rem; }
   .chart .bar { grid-row: 2; grid-column: 1 / -1; }
+}
+
+/* Keep the etched outline inside the measured extent. */
+.ink-fill {
+  --ink-soft: currentColor;
+  --ink-faint: currentColor;
+  outline: 1px solid currentColor;
+  outline-offset: -1px;
+  border-radius: 1.1px .3px .8px 1.3px / .8px 1.2px .4px 1px;
+  background-color: transparent;
+  background-image:
+    repeating-linear-gradient(
+      43deg,
+      transparent 0 .55px,
+      currentColor .55px 1.25px,
+      transparent 1.25px 2.55px,
+      currentColor 2.55px 3.45px,
+      transparent 3.45px 4.55px,
+      currentColor 4.55px 5.15px,
+      transparent 5.15px 6.75px,
+      currentColor 6.75px 7.65px,
+      transparent 7.65px 8.9px
+    ),
+    repeating-linear-gradient(
+      47deg,
+      transparent 0 .6px,
+      var(--ink-soft) .6px 1.15px,
+      transparent 1.15px 2.75px,
+      var(--ink-soft) 2.75px 3.35px,
+      transparent 3.35px 5.7px
+    ),
+    repeating-linear-gradient(
+      39deg,
+      transparent 0 2.2px,
+      var(--ink-faint) 2.2px 2.65px,
+      transparent 2.65px 7.1px
+    );
+  print-color-adjust: exact;
+  -webkit-print-color-adjust: exact;
+}
+
+@supports (color: color-mix(in srgb, red 50%, transparent)) {
+  .ink-fill {
+    --ink-soft: color-mix(in srgb, currentColor 56%, transparent);
+    --ink-faint: color-mix(in srgb, currentColor 34%, transparent);
+  }
+}
+
+@media (forced-colors: active) {
+  .ink-fill { background-image: none; outline-color: CanvasText; }
 }
