@@ -13,6 +13,7 @@ const t = (en:string, cn:string) => zh ? cn : en
 const base = import.meta.env.BASE_URL.replace(/\/?$/, '/')
 const tpl = (id:string) => base+'templates/'+id+(zh?'.zh':'')+'.html'
 const zip = (id:string) => base+'downloads/'+id+'.zip'
+const charts = base + t('charts/','zh/charts/')
 const title = t('Personal Webpage Design Guidelines','个人网页设计指南')
 const links = [['guide','Principles','设计原则'],['templates','Templates','页面模板'],['elements','Elements','设计元素'],['compare','Before & after','改版对照']]
 const readme = repo+'/blob/main/'+t('README.md','README.zh-CN.md')
@@ -37,6 +38,7 @@ const readme = repo+'/blob/main/'+t('README.md','README.zh-CN.md')
   <div class="nameplate">{title}</div>
   <nav aria-label={t('Sections','栏目')}>
     {links.map(([id,en,cn])=><a href={'#'+id}>{t(en,cn)}</a>)}
+    <a class="charts" href={charts}>{t('Charts','图表集')}</a>
     <a class="source" href={repo}>GitHub ↗</a>
   </nav>
 </header>
@@ -109,6 +111,7 @@ const readme = repo+'/blob/main/'+t('README.md','README.zh-CN.md')
         <p>{t('Put units in the column heading. Align decimal points and use a fine rule above totals. Keep negative signs visible.','单位写进表头，小数点对齐。合计行上方加一条细线，负数保留负号。')}</p>
       </div>
     </div>
+    <p class="chart-link"><a class="textlink" href={charts}>{t('Explore all seven charts and the financial table','查看七张图表和财务表')} →</a></p>
   </section>
   <section class="band" id="compare">
     <div class="sectionTitle"><h2>{t('Before & after','改版对照')}</h2><span>{t('Same observations, different emphasis','同一组观察，两种编排')}</span></div>

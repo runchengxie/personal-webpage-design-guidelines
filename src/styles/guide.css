@@ -129,3 +129,9 @@ footer a:last-child {margin-left:auto}
   footer {gap:.85rem}
 }
 @media(prefers-reduced-motion:reduce){.sheet{transition:none}}
+
+.chart-link {margin-top:2rem}
+nav .charts {color:var(--accent)}
+@media(max-width:660px){
+  nav {flex-wrap:wrap;row-gap:.55rem}
+}

@@ -52,6 +52,10 @@
 
 横条和竖柱参考 [Filing Atlas](https://runchengxie.com/quant-alternative-data/#zh) 的钢笔排线。从零起算，在数值范围内用 .ink-fill 填充，旁边标出数值。折线和散点按原始坐标绘制，缺测处断开，用线型或点形区分组别。表格对齐小数点，单位写进表头。
 
+[图表集](https://runchengxie.com/personal-webpage-design-guidelines/zh/charts/) · [下载离线图表包](https://runchengxie.com/personal-webpage-design-guidelines/downloads/charts.zip)
+
+七张 SVG 图和一份财务表均使用虚构数据。可切换明暗配色、预览手机布局，展开数据或下载单张 SVG。离线包解压后直接打开 zh.html。复用时先替换 [figures.ts](src/figures.ts) 中的数据，再核对[坐标和标注](src/components/Chart.astro)以及[图注](src/pages/%5B...lang%5D/charts.astro)，最后重新构建。
+
 ## 发布前怎么检查
 
 - 在 320px、390px 和桌面宽度下检查标题、控件和页面横向溢出。宽表只在表格区域内横向滚动。

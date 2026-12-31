@@ -52,6 +52,10 @@ Use the accent sparingly for a section label, a link or one comparison. Financia
 
 Use the hatched bars in [Filing Atlas](https://runchengxie.com/quant-alternative-data/) as a reference. Draw bars and columns from zero. Apply .ink-fill inside the measured area and label the value directly. Keep line vertices and scatter markers at their data coordinates. Break lines at missing observations. Distinguish series with dashes or marker shapes. Align decimals in tables and put units in headers.
 
+[Chart gallery](https://runchengxie.com/personal-webpage-design-guidelines/charts/) · [Download the offline kit](https://runchengxie.com/personal-webpage-design-guidelines/downloads/charts.zip)
+
+Seven SVG figures and a financial table use fictional data. Choose a theme, preview a narrow layout, inspect the data or download a standalone SVG. The kit works offline. To adapt the examples, change the inputs in [figures.ts](src/figures.ts) and review the axes, labels and commentary in [Chart.astro](src/components/Chart.astro) and the [gallery](src/pages/%5B...lang%5D/charts.astro). Rebuild after editing.
+
 ## Review before shipping
 
 - At 320px, 390px and a desktop width, check for clipped headings, lost controls and page-level horizontal scrolling. Let a wide table scroll inside its own region.

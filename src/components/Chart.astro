@@ -1,0 +1,93 @@
+---
+import { path, quarters, peers, stats, edges, pct } from '../figures'
+interface Props { kind:string; zh:boolean; title:string }
+const {kind,zh,title} = Astro.props
+const t = (en:string,cn:string) => zh ? cn : en
+const line = kind==='gain'||kind==='drawdown'
+const bins = kind==='histogram'
+const scatter = kind==='scatter'
+const bars = kind==='bars'
+const box = kind==='box'
+const red = 'var(--accent)', ink='var(--ink)', paper='var(--paper)'
+const hatch = (accent=false) => 'url(#'+kind+(accent?'-red':'-ink')+')'
+const left = bars ? 67 : 54, right=452, top=25, bottom=211
+const x = (fraction:number) => left+(right-left)*fraction
+const lo = kind==='drawdown' ? -20 : kind==='gain' ? -5 : 0
+const hi = kind==='drawdown' ? 0 : bins ? Math.max(...stats.counts)+1 : kind==='columns' ? 40 : 20
+const y = (v:number) => bottom-(bottom-top)*(v-lo)/(hi-lo)
+const series = path.map((p,i)=>({x:x(i/(path.length-1)), value:kind==='gain'?p.gain:p.drawdown}))
+const coords = series.map(p=>p.x+','+y(p.value)).join(' ')
+const ticks = kind==='gain' ? [-5,0,5,10,15,20] : bins ? Array.from({length:hi+1},(_,i)=>i) : [0,1,2,3,4].map(i=>lo+i*(hi-lo)/4)
+const scale = (n:number)=>x(n/20)
+const quarter = (i:number) => t('Q'+(i+1),'第'+(i+1)+'季')
+const caption = t('Fictional data','虚构数据')
+---
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 264" role="img" aria-label={title+' · '+caption}
+  font-family="Georgia, 'Songti SC', serif" font-size="16" fill={ink}>
+  <title>{title} · {caption}</title>
+  <defs>
+    {[ink,red].map((color,i)=>
+      <pattern id={kind+(i?'-red':'-ink')} patternUnits="userSpaceOnUse" width="21" height="18" patternTransform="rotate(35)">
+        <rect width="21" height="18" fill={color} opacity=".06"/>
+        <path d="M1 0Q.2 7 1 18 M5 0Q5.8 11 5 18 M14 0Q13 9 14 18" fill="none" stroke={color} stroke-width="1.25"/>
+        <path d="M9 0Q8 11 9 18 M16 3l.5 11 M19 0Q20 10 19 18" fill="none" stroke={color} stroke-width=".8"/>
+      </pattern>)}
+  </defs>
+  {(scatter||bins) && <text x={left} y="15" font-size="14" fill="var(--muted)">{scatter?t('Operating margin','营业利润率'):t('Number of companies','公司数')}</text>}
+  {!bars && !box && ticks.map(n=>
+    <g>
+      <line x1={left} x2={right} y1={y(n)} y2={y(n)} stroke={n===0?ink:'var(--rule)'} stroke-dasharray={n===0?'none':'3 4'}/>
+      <text x={left-10} y={y(n)+5} text-anchor="end">{line||scatter?pct(n):n}</text>
+    </g>)}
+  {line && <>
+    <polygon points={left+','+y(0)+' '+coords+' '+right+','+y(0)} fill={hatch(kind==='drawdown')} opacity=".62"/>
+    <polyline points={coords} fill="none" stroke={kind==='drawdown'?red:ink} stroke-width="2.8" stroke-linejoin="round"/>
+    {series.map((p,i)=><g>
+      <circle cx={p.x} cy={y(p.value)} r={i===5||i===7?5:3.5} stroke={ink} stroke-width="1.55" fill={(kind==='gain'?i===5:i===7)?red:paper}>
+        <title>{i} · {pct(p.value)}</title>
+      </circle>
+      {i%3===0 && <text x={p.x} y="238" text-anchor="middle">{i===0?t('Start','期初'):t('M'+i,i+'月')}</text>}
+    </g>)}
+    <text x={series[kind==='gain'?5:7].x} y={kind==='gain'?17:186} text-anchor="middle" fill={red} font-weight="bold" stroke={paper} stroke-width="5" paint-order="stroke">{kind==='gain'?'+20%':'−20%'}</text>
+  </>}
+  {bars && <>
+    {[0,10,20,30,40].map(n=><g>
+      <line x1={x(n/40)} x2={x(n/40)} y1={top} y2={bottom} stroke={n?'var(--rule)':ink}/>
+      <text x={x(n/40)} y="236" text-anchor="middle">{n}</text>
+    </g>)}
+    {quarters.map((q,i)=><g>
+      <text x={left-10} y={54+i*47} text-anchor="end">{quarter(i)}</text>
+      <rect x={left} y={35+i*47} width={x(q.sales/40)-left} height="27" fill={hatch(i===3)} stroke={i===3?red:ink}/>
+      <text x={x(q.sales/40)+8} y={54+i*47}>{q.sales}</text>
+    </g>)}
+  </>}
+  {kind==='columns' && quarters.map((q,i)=><g>
+    <rect x={x((i+.5)/4)-29} y={y(q.sales)} height={bottom-y(q.sales)} width="58" fill={hatch(i===3)} stroke={i===3?red:ink}/>
+    <text x={x((i+.5)/4)} y={y(q.sales)-9} text-anchor="middle">{q.sales}</text>
+    <text x={x((i+.5)/4)} y="237" text-anchor="middle">{quarter(i)}</text>
+  </g>)}
+  {scatter && <>
+    {[0,25,50,75,100].map(n=><text x={x(n/105)} y="236" text-anchor="middle">{n}</text>)}
+    {peers.map(p=><g>
+      <circle cx={x(p.sales/105)} cy={y(p.margin)} r="6" fill={p.id==='L'?red:paper} stroke={p.id==='L'?red:ink} stroke-width="2"><title>{p.id} · {p.sales} / {p.margin}%</title></circle>
+      <text x={x(p.sales/105)-10} y={y(p.margin)-8} text-anchor="end">{p.id}</text>
+    </g>)}
+  </>}
+  {bins && <>
+    {stats.counts.map((n,i)=><g>
+      <rect x={scale(edges[i])} y={y(n)} width={scale(edges[i+1])-scale(edges[i])} height={bottom-y(n)} stroke={ink} fill={hatch(i===2)}/>
+      <text x={scale((edges[i]+edges[i+1])/2)} y={y(n)-8} text-anchor="middle">{n}</text>
+    </g>)}
+    {edges.map(n=><text x={scale(n)} y="237" text-anchor="middle">{pct(n)}</text>)}
+  </>}
+  {box && <>
+    <path d={`M${scale(stats.min)} 92v44m0 -22H${scale(stats.max)}m0 -22v44`} stroke={ink} stroke-width="2" fill="none"/>
+    <rect x={scale(stats.q1)} y="78" width={scale(stats.q3)-scale(stats.q1)} height="72" fill={paper}/>
+    <rect x={scale(stats.q1)} y="78" width={scale(stats.q3)-scale(stats.q1)} height="72" stroke={ink} fill={hatch()}/>
+    <path d={`M${scale(stats.median)} 62V166`} stroke={red} stroke-width="3"/>
+    {[stats.min,stats.q1,stats.median,stats.q3,stats.max].map((n,i)=><text x={scale(n)} y={i===2?48:184} text-anchor="middle" fill={i===2?red:ink}>{i===2?t('Median ','中位数 '):''}{pct(n)}</text>)}
+    <line x1={left} x2={right} y1={bottom} y2={bottom} stroke={ink}/>
+    {[0,5,10,15,20].map(n=><text x={scale(n)} y="238" text-anchor="middle">{pct(n)}</text>)}
+  </>}
+  <text x={right} y="261" font-size="13" text-anchor="end" fill="var(--muted)">{scatter?t('Revenue · CNY million','营业收入 · 百万元'):line?t('Month','月份'):box||bins?t('Operating margin','营业利润率'):t('CNY million','百万元')}</text>
+</svg>
